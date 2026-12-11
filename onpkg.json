@@ -1,0 +1,61 @@
+{
+  "agent_instructions": {
+    "active_skills": [
+      "next.md"
+    ],
+    "docs_directory": "onpkg_docs/"
+  },
+  "architecture": {
+    "components": "components",
+    "content": "content",
+    "data": "data",
+    "routing": "app"
+  },
+  "packages": {
+    "added_by_agent": [
+      "framer-motion",
+      "gray-matter",
+      "lenis",
+      "marked",
+      "sonner"
+    ],
+    "core": [
+      "@hookform/resolvers",
+      "@tailwindcss/postcss",
+      "@tanstack/react-query",
+      "@types/node",
+      "@types/react",
+      "@types/react-dom",
+      "class-variance-authority",
+      "clsx",
+      "eslint",
+      "eslint-config-next",
+      "lucide-react",
+      "next",
+      "next-themes",
+      "radix-ui",
+      "react",
+      "react-dom",
+      "react-hook-form",
+      "shadcn",
+      "tailwind-merge",
+      "tailwindcss",
+      "tw-animate-css",
+      "typescript",
+      "zod"
+    ]
+  },
+  "project": {
+    "name": "aisearchmarketingservice",
+    "domain": "https://aisearchmarketingservice.com",
+    "package_manager": "bun",
+    "runtime": "bun",
+    "stack": "next-template"
+  },
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev",
+    "lint": "eslint",
+    "start": "next start"
+  }
+}
