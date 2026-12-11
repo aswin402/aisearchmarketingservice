@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowRight, Check } from "lucide-react";
 import { pricingData } from "@/data/pricing";
 import { homepageData } from "@/data/homepage";
 import { buildBreadcrumbSchema, buildFaqSchema } from "@/lib/seo";
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function PricingPage() {
   return (
-    <div className="pt-28 md:pt-36">
+    <div className="bg-[var(--color-paper)]">
       <JsonLd
         data={[
           buildBreadcrumbSchema([
@@ -28,87 +29,66 @@ export default function PricingPage() {
         ]}
       />
 
-      <section className="page-frame pb-16 flex flex-col gap-5">
-        <span className="text-[14px] font-medium text-[var(--accent-brand)]">
+      <section className="page-frame pt-12 pb-12 md:pt-16 md:pb-14 flex flex-col gap-4">
+        <span className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.04em] text-[var(--color-pewter)]">
+          <span className="size-1.5 rounded-full bg-[var(--color-ember)]" />
           Transparent Scope · No Long-Term Lock-In
         </span>
-        <h1 className="font-display font-extrabold leading-[0.94] tracking-[-0.035em] text-[clamp(2.5rem,6vw,5.2rem)] text-[var(--ink)] max-w-[16ch]">
+        <h1 className="font-flecha-display text-[clamp(2.5rem,4.8vw,4.2rem)] leading-[1.05] tracking-[-0.03em] text-[var(--color-ink)] max-w-[18ch]">
           Clear scope and published pricing
         </h1>
-        <p className="text-[18px] md:text-[20px] leading-[1.55] text-[var(--muted-ink)] max-w-[56ch]">
+        <p className="text-[18px] leading-[1.5] text-[var(--color-graphite)] max-w-[58ch]">
           Start with a standalone 3-week AI Visibility Audit or move straight into a quarter-to-quarter GEO program. Every deliverable ships directly into your repositories and analytics.
         </p>
       </section>
 
       {/* Three Transparent Engagement Tiers */}
-      <section className="bg-[var(--surface)] py-20">
+      <section className="bg-[var(--color-fog)] py-16 md:py-20 border-y border-[var(--color-mist)]/50">
         <div className="page-frame grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
           {pricingData.tiers.map((tier) => (
             <div
               key={tier.id}
               className={cn(
-                "p-8 md:p-9 flex flex-col justify-between gap-8",
+                "rounded-[12px] border p-6 md:p-8 flex flex-col justify-between gap-7 bg-[var(--color-paper)]",
                 tier.highlighted
-                  ? "bg-[var(--field-bone)] text-[var(--field-bone-ink)]"
-                  : "bg-[var(--bg)] text-[var(--ink)]"
+                  ? "border-[var(--color-ink)]"
+                  : "border-[var(--color-mist)]"
               )}
             >
               <div className="flex flex-col gap-5">
-                <div className="flex flex-col gap-1.5">
-                  <span
-                    className={cn(
-                      "text-[13px] font-medium",
-                      tier.highlighted
-                        ? "text-[var(--field-bone-muted)]"
-                        : "text-[var(--accent-brand)]"
-                    )}
-                  >
-                    {tier.cadence}
-                  </span>
-                  <h2 className="font-display text-[26px] font-bold">
-                    {tier.name}
-                  </h2>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex flex-col gap-1">
+                    <span className="text-[12px] font-medium text-[var(--color-pewter)]">
+                      {tier.cadence}
+                    </span>
+                    <h2 className="text-[22px] font-semibold tracking-[-0.015em] text-[var(--color-ink)]">
+                      {tier.name}
+                    </h2>
+                  </div>
+                  {tier.highlighted && (
+                    <span className="rounded-[6px] bg-[var(--color-ink)] text-[var(--color-paper)] px-2.5 py-0.5 text-[11px] font-semibold">
+                      Recommended
+                    </span>
+                  )}
                 </div>
 
-                <p className="font-display text-[48px] font-extrabold leading-none tabular-nums">
+                <p className="text-[42px] font-semibold tracking-[-0.03em] leading-none tabular-nums text-[var(--color-ink)]">
                   {tier.price}
                 </p>
 
-                <p
-                  className={cn(
-                    "text-[16px] leading-relaxed",
-                    tier.highlighted
-                      ? "text-[var(--field-bone-ink)]/85"
-                      : "text-[var(--muted-ink)]"
-                  )}
-                >
+                <p className="text-[15px] leading-[1.55] text-[var(--color-graphite)]">
                   {tier.summary}
                 </p>
 
-                <p
-                  className={cn(
-                    "text-[14px] leading-snug p-4",
-                    tier.highlighted
-                      ? "bg-[var(--field-bone-surface)] text-[var(--field-bone-ink)]"
-                      : "bg-[var(--surface)] text-[var(--ink)]"
-                  )}
-                >
+                <p className="rounded-[12px] bg-[var(--color-fog)] p-4 text-[13.5px] leading-[1.45] text-[var(--color-ink)]">
                   <strong className="font-semibold">Best for:</strong>{" "}
                   {tier.bestFor}
                 </p>
 
-                <ul className="flex flex-col gap-3 text-[15px] leading-snug pt-2">
+                <ul className="flex flex-col gap-2.5 text-[14px] leading-snug text-[var(--color-ink)] pt-1">
                   {tier.deliverables.map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
-                      <span
-                        aria-hidden="true"
-                        className={cn(
-                          "mt-2 size-1.5 shrink-0",
-                          tier.highlighted
-                            ? "bg-[var(--field-bone-ink)]"
-                            : "bg-[var(--accent-brand)]"
-                        )}
-                      />
+                      <Check className="size-4 shrink-0 mt-0.5 text-[var(--color-ember)]" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -117,14 +97,18 @@ export default function PricingPage() {
 
               <Button
                 asChild
+                variant={tier.highlighted ? "default" : "outline"}
                 className={cn(
-                  "w-full h-12 rounded-none font-medium text-[15px]",
+                  "w-full h-11 rounded-[12px] font-semibold text-[14px]",
                   tier.highlighted
-                    ? "bg-[var(--field-bone-ink)] text-[var(--field-bone)] hover:bg-[#24322d]"
-                    : "bg-[var(--accent-brand)] text-[var(--accent-ink)] hover:bg-[var(--ink)] hover:text-[var(--bg)]"
+                    ? "bg-[var(--color-ember)] text-[var(--color-paper)] hover:bg-[#e04f00] border-0"
+                    : "border-[var(--color-mist)] bg-[var(--color-paper)] text-[var(--color-ink)] hover:border-[var(--color-ink)] hover:bg-[var(--color-fog)]"
                 )}
               >
-                <Link href={tier.ctaHref}>{tier.ctaLabel}</Link>
+                <Link href={tier.ctaHref}>
+                  <span>{tier.ctaLabel}</span>
+                  <ArrowRight className="size-4 ml-1.5" />
+                </Link>
               </Button>
             </div>
           ))}
@@ -132,46 +116,46 @@ export default function PricingPage() {
       </section>
 
       {/* Semantic HTML Capability Comparison Table */}
-      <section className="py-20 bg-[var(--bg)]">
+      <section className="py-16 md:py-20 bg-[var(--color-paper)]">
         <div className="page-frame flex flex-col gap-8">
-          <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-bold text-[var(--ink)]">
+          <h2 className="type-heading-lg text-[var(--color-ink)]">
             Scope comparison matrix
           </h2>
 
-          <div className="overflow-x-auto bg-[var(--surface)]">
+          <div className="overflow-x-auto rounded-[12px] border border-[var(--color-mist)] bg-[var(--color-paper)]">
             <table className="w-full text-left border-collapse tabular-nums">
               <thead>
-                <tr className="bg-[var(--surface-raised)]">
-                  <th className="p-5 text-[15px] font-semibold text-[var(--ink)]">
+                <tr className="bg-[var(--color-fog)] border-b border-[var(--color-mist)]">
+                  <th className="p-4 md:p-5 text-[14px] font-semibold text-[var(--color-ink)]">
                     Workstream
                   </th>
-                  <th className="p-5 text-[15px] font-semibold text-[var(--ink)]">
+                  <th className="p-4 md:p-5 text-[14px] font-semibold text-[var(--color-ink)]">
                     AI Visibility Audit ($3,500)
                   </th>
-                  <th className="p-5 text-[15px] font-semibold text-[var(--accent-brand)]">
+                  <th className="p-4 md:p-5 text-[14px] font-semibold text-[var(--color-ember)]">
                     Growth GEO ($6,500/mo)
                   </th>
-                  <th className="p-5 text-[15px] font-semibold text-[var(--ink)]">
+                  <th className="p-4 md:p-5 text-[14px] font-semibold text-[var(--color-ink)]">
                     Enterprise ($14,000/mo)
                   </th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-[var(--color-fog)]">
                 {pricingData.comparisonMatrix.map((row) => (
                   <tr
                     key={row.feature}
-                    className="odd:bg-[var(--surface)] even:bg-[var(--bg)]"
+                    className="hover:bg-[var(--color-fog)]/50 transition-colors"
                   >
-                    <th className="p-5 text-[15px] font-medium text-[var(--ink)]">
+                    <th className="p-4 md:p-5 text-[14px] font-semibold text-[var(--color-ink)]">
                       {row.feature}
                     </th>
-                    <td className="p-5 text-[15px] text-[var(--muted-ink)]">
+                    <td className="p-4 md:p-5 text-[14px] text-[var(--color-graphite)]">
                       {row.audit}
                     </td>
-                    <td className="p-5 text-[15px] text-[var(--ink)]">
+                    <td className="p-4 md:p-5 text-[14px] font-medium text-[var(--color-ink)]">
                       {row.growth}
                     </td>
-                    <td className="p-5 text-[15px] text-[var(--muted-ink)]">
+                    <td className="p-4 md:p-5 text-[14px] text-[var(--color-graphite)]">
                       {row.enterprise}
                     </td>
                   </tr>

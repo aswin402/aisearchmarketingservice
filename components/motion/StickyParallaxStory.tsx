@@ -3,14 +3,14 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
+import { motion, useReducedMotion, useScroll } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export interface StickyStoryItem {
   id: string;
@@ -44,10 +44,11 @@ export function StickyParallaxStory({
   headerLinkLabel,
   headerLinkHref,
   items,
-  surface = "bg",
+  surface = "surface",
   mediaSide = "left",
 }: StickyParallaxStoryProps) {
   const sectionRef = useRef<HTMLElement>(null);
+  const stageMediaRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<Array<HTMLDivElement | null>>([]);
   const [activeIndex, setActiveIndex] = useState(0);
   const prefersReduced = useReducedMotion();
@@ -57,7 +58,34 @@ export function StickyParallaxStory({
     offset: ["start start", "end end"],
   });
 
-  const imageParallaxY = useTransform(scrollYProgress, [0, 1], ["-5%", "5%"]);
+  useGSAP(
+    () => {
+      const section = sectionRef.current;
+      const stage = stageMediaRef.current;
+      if (!section || !stage) return;
+
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          stage,
+          { yPercent: -5 },
+          {
+            yPercent: 5,
+            ease: "none",
+            scrollTrigger: {
+              trigger: section,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.6,
+            },
+          }
+        );
+      });
+
+      return () => mm.revert();
+    },
+    { scope: sectionRef }
+  );
 
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
@@ -83,30 +111,29 @@ export function StickyParallaxStory({
   }, [items.length]);
 
   const activeItem = items[activeIndex] ?? items[0];
-  const cardBg = surface === "bg" ? "bg-[var(--surface)]" : "bg-[var(--bg)]";
-  const activeCardBg = "bg-[var(--surface-raised)]";
+  const isFogSection = surface === "surface";
 
   return (
     <section
       ref={sectionRef}
       aria-labelledby={`sticky-story-${heading.toLowerCase().replace(/\s+/g, "-")}`}
       className={cn(
-        "py-24 md:py-32",
-        surface === "surface" ? "bg-[var(--surface)]" : "bg-[var(--bg)]"
+        "py-16 md:py-20",
+        isFogSection ? "bg-[var(--color-fog)]" : "bg-[var(--color-paper)]"
       )}
     >
-      <div className="page-frame flex flex-col gap-12 md:gap-16">
+      <div className="page-frame flex flex-col gap-10 md:gap-12">
         {/* Section Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
           <div className="lg:col-span-7 flex flex-col gap-3">
             <h2
               id={`sticky-story-${heading.toLowerCase().replace(/\s+/g, "-")}`}
-              className="font-display font-bold text-[length:var(--step-head)] leading-[0.98] tracking-[-0.03em] text-[var(--ink)]"
+              className="type-heading-lg text-[var(--color-ink)]"
             >
               {heading}
             </h2>
             {intro && (
-              <p className="text-[length:var(--step-body)] text-[var(--ink)] max-w-[54ch] leading-relaxed">
+              <p className="text-[16px] text-[var(--color-graphite)] max-w-[58ch] leading-[1.5]">
                 {intro}
               </p>
             )}
@@ -115,40 +142,40 @@ export function StickyParallaxStory({
             <div className="lg:col-span-5 flex lg:justify-end">
               <Link
                 href={headerLinkHref}
-                className="text-[length:var(--step-small)] font-medium text-[var(--accent-brand)] underline underline-offset-4 hover:text-[var(--ink)] transition-colors"
+                className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[var(--color-ember)] hover:text-[var(--color-ink)] transition-colors"
               >
-                {headerLinkLabel}
+                <span>{headerLinkLabel}</span>
+                <ArrowUpRight className="size-4" />
               </Link>
             </div>
           )}
         </div>
 
         {/* Equal-proportioned 50/50 Sticky Parallax Split */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-start">
           {/* Pinned AI Visual Stage (Desktop) with all images mounted for flicker-free crossfade */}
           <div
             className={cn(
-              "hidden lg:flex flex-col gap-4 lg:sticky lg:top-24",
+              "hidden lg:flex flex-col gap-3 lg:sticky lg:top-28",
               mediaSide === "right" ? "lg:order-2" : "lg:order-1"
             )}
           >
-            <div className="relative w-full h-[calc(100svh-190px)] min-h-[460px] max-h-[620px] overflow-clip bg-[var(--bg)]">
-              {items.map((item, idx) => {
-                const isOn = idx === activeIndex;
-                return (
-                  <div
-                    key={item.id}
-                    aria-hidden={!isOn}
-                    className={cn(
-                      "absolute inset-0 transition-opacity duration-500 ease-out",
-                      isOn ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
-                    )}
-                  >
-                    <motion.div
-                      style={prefersReduced ? undefined : { y: imageParallaxY }}
+            <div className="relative w-full h-[calc(100svh-220px)] min-h-[440px] max-h-[560px] overflow-hidden rounded-[12px] border border-[var(--color-mist)] bg-[var(--color-paper)]">
+              <div
+                ref={stageMediaRef}
+                className="absolute inset-x-0 -top-[7%] -bottom-[7%] will-change-transform"
+              >
+                {items.map((item, idx) => {
+                  const isOn = idx === activeIndex;
+                  return (
+                    <div
+                      key={item.id}
+                      aria-hidden={!isOn}
                       className={cn(
-                        "absolute inset-x-0 -top-[7%] -bottom-[7%] will-change-transform transition-transform duration-700 ease-out",
-                        isOn ? "scale-100" : "scale-[1.05]"
+                        "absolute inset-0 transition-all duration-500 ease-out",
+                        isOn
+                          ? "opacity-100 scale-100 z-10"
+                          : "opacity-0 scale-[1.04] z-0 pointer-events-none"
                       )}
                     >
                       <Image
@@ -159,37 +186,32 @@ export function StickyParallaxStory({
                         priority={idx === 0}
                         className="object-cover"
                       />
-                    </motion.div>
-                  </div>
-                );
-              })}
+                    </div>
+                  );
+                })}
+              </div>
 
-              {/* Flat neutral scrim strictly at bottom strip */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-28 bg-[#161c1a]/88 z-20 pointer-events-none"
-              />
-
+              {/* Clean Paper telemetry plate docked cleanly at bottom */}
               {activeItem && (
-                <div className="absolute inset-x-0 bottom-0 p-6 flex items-end justify-between gap-6 z-30">
+                <div className="absolute inset-x-4 bottom-4 rounded-[12px] border border-[var(--color-mist)] bg-[var(--color-paper)]/96 backdrop-blur-xs p-4 flex items-end justify-between gap-4 z-30">
                   <div className="flex flex-col gap-1 min-w-0">
-                    <span className="text-[length:var(--step-small)] text-[var(--accent-brand)] tabular-nums">
-                      {activeIndex + 1} of {items.length} · {activeItem.meta}
+                    <span className="text-[12px] font-medium text-[var(--color-pewter)] tabular-nums">
+                      0{activeIndex + 1} / 0{items.length} · {activeItem.meta}
                     </span>
-                    <p className="text-[length:var(--step-body)] font-medium text-[var(--ink)] truncate">
+                    <p className="text-[15px] font-semibold tracking-[-0.01em] text-[var(--color-ink)] truncate">
                       {activeItem.title}
                     </p>
                   </div>
-                  <span className="shrink-0 bg-[var(--accent-brand)] text-[var(--accent-ink)] px-3 py-1 text-[length:var(--step-small)] font-semibold tabular-nums">
+                  <span className="shrink-0 rounded-[6px] bg-[var(--color-fog)] border border-[var(--color-mist)] text-[var(--color-ink)] px-2.5 py-1 text-[12px] font-semibold tabular-nums">
                     {activeItem.metric}
                   </span>
                 </div>
               )}
 
-              {/* Scroll-linked progress rail along bottom edge */}
+              {/* Scroll-linked Ember progress rail along bottom edge */}
               <div
                 aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-[3px] bg-[var(--bg)]/60 z-30"
+                className="absolute inset-x-0 bottom-0 h-[3px] bg-[var(--color-fog)] z-30"
               >
                 <motion.div
                   style={{
@@ -197,17 +219,19 @@ export function StickyParallaxStory({
                       ? (activeIndex + 1) / items.length
                       : scrollYProgress,
                   }}
-                  className="h-full origin-left bg-[var(--accent-brand)]"
+                  className="h-full origin-left bg-[var(--color-ember)]"
                 />
               </div>
             </div>
 
             {/* Interactive chapter quick-jump rail */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2">
               {items.map((item, idx) => {
                 const isActive = idx === activeIndex;
                 const label =
-                  item.shortLabel ?? item.meta.split("·")[0]?.trim() ?? item.title;
+                  item.shortLabel ??
+                  item.meta.split("·")[0]?.trim() ??
+                  item.title;
                 return (
                   <button
                     key={item.id}
@@ -220,13 +244,23 @@ export function StickyParallaxStory({
                       });
                     }}
                     className={cn(
-                      "min-h-[44px] px-3.5 py-2 text-left text-[14px] font-medium transition-colors truncate",
+                      "min-h-[44px] rounded-[12px] border px-3.5 py-2 text-left text-[13px] font-medium transition-colors truncate flex items-center gap-2",
                       isActive
-                        ? "bg-[var(--accent-brand)] text-[var(--accent-ink)]"
-                        : "bg-[var(--bg)] text-[var(--ink)] hover:bg-[var(--surface-raised)]"
+                        ? "border-[var(--color-ink)] bg-[var(--color-ink)] text-[var(--color-paper)]"
+                        : "border-[var(--color-mist)] bg-[var(--color-paper)] text-[var(--color-graphite)] hover:text-[var(--color-ink)] hover:border-[var(--color-ink)]"
                     )}
                   >
-                    {idx + 1}. {label}
+                    <span
+                      className={cn(
+                        "size-1.5 rounded-full shrink-0",
+                        isActive
+                          ? "bg-[var(--color-ember)]"
+                          : "bg-[var(--color-mist)]"
+                      )}
+                    />
+                    <span className="truncate">
+                      0{idx + 1}. {label}
+                    </span>
                   </button>
                 );
               })}
@@ -236,7 +270,7 @@ export function StickyParallaxStory({
           {/* Scrolling Story Cards Column */}
           <div
             className={cn(
-              "flex flex-col gap-6 md:gap-8",
+              "flex flex-col gap-4 md:gap-6",
               mediaSide === "right" ? "lg:order-1" : "lg:order-2"
             )}
           >
@@ -252,21 +286,23 @@ export function StickyParallaxStory({
                   onMouseEnter={() => setActiveIndex(idx)}
                   onFocus={() => setActiveIndex(idx)}
                   className={cn(
-                    "relative transition-colors duration-300 flex flex-col justify-between gap-6 p-6 md:p-9 lg:min-h-[46svh]",
-                    isActive ? activeCardBg : cardBg
+                    "relative rounded-[12px] border transition-colors duration-300 flex flex-col justify-between gap-6 p-6 md:p-8 lg:min-h-[44svh]",
+                    isActive
+                      ? "bg-[var(--color-paper)] border-[var(--color-ink)]"
+                      : "bg-[var(--color-paper)] border-[var(--color-mist)]"
                   )}
                 >
                   {isActive && (
                     <motion.span
                       layoutId={`story-active-rail-${heading}`}
                       aria-hidden="true"
-                      transition={{ duration: 0.3, ease: EXPO_EASE }}
-                      className="hidden lg:block absolute left-0 top-0 bottom-0 w-1 bg-[var(--accent-brand)]"
+                      transition={{ duration: 0.28, ease: EXPO_EASE }}
+                      className="hidden lg:block absolute left-0 top-5 bottom-5 w-[3px] rounded-r-full bg-[var(--color-ember)]"
                     />
                   )}
 
                   {/* Mobile/Tablet crisp AI visual inside each card */}
-                  <div className="lg:hidden relative aspect-[16/10] w-full overflow-hidden bg-[var(--bg)]">
+                  <div className="lg:hidden relative aspect-[16/10] w-full overflow-hidden rounded-[12px] border border-[var(--color-mist)] bg-[var(--color-fog)]">
                     <Image
                       src={item.image}
                       alt={item.imageAlt}
@@ -277,34 +313,34 @@ export function StickyParallaxStory({
                   </div>
 
                   <div className="flex flex-col gap-4">
-                    <div className="flex flex-wrap items-baseline justify-between gap-3">
-                      <span className="text-[length:var(--step-small)] font-medium text-[var(--accent-brand)]">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <span className="text-[12px] font-medium text-[var(--color-pewter)]">
                         {item.meta}
                       </span>
-                      <span className="text-[length:var(--step-small)] font-semibold tabular-nums text-[var(--ink)] bg-[var(--bg)] px-3 py-1">
+                      <span className="rounded-[6px] bg-[var(--color-fog)] border border-[var(--color-mist)] px-2.5 py-1 text-[12px] font-semibold tabular-nums text-[var(--color-ink)]">
                         {item.metric}
                       </span>
                     </div>
 
-                    <h3 className="font-display text-[length:var(--step-lead)] font-bold leading-[1.15] tracking-[-0.02em] text-[var(--ink)]">
+                    <h3 className="type-heading-sm text-[var(--color-ink)]">
                       <Link
                         href={item.href}
-                        className="hover:text-[var(--accent-brand)] transition-colors"
+                        className="hover:text-[var(--color-ember)] transition-colors"
                       >
                         {item.title}
                       </Link>
                     </h3>
 
-                    <p className="text-[length:var(--step-body)] leading-[1.6] text-[var(--ink)]">
+                    <p className="text-[15px] leading-[1.55] text-[var(--color-graphite)]">
                       {item.summary}
                     </p>
 
                     {item.bullets && item.bullets.length > 0 && (
-                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
                         {item.bullets.slice(0, 4).map((bullet) => (
                           <li
                             key={bullet}
-                            className="bg-[var(--bg)] px-4 py-3 text-[length:var(--step-body)] leading-snug text-[var(--ink)]"
+                            className="rounded-[6px] bg-[var(--color-fog)] px-3.5 py-2.5 text-[13px] font-medium leading-snug text-[var(--color-ink)] tabular-nums"
                           >
                             {bullet}
                           </li>
@@ -316,10 +352,10 @@ export function StickyParallaxStory({
                   <div className="pt-2">
                     <Link
                       href={item.href}
-                      className="group/link inline-flex items-center gap-2 min-h-[44px] text-[length:var(--step-small)] font-medium text-[var(--ink)] underline underline-offset-4 decoration-[var(--accent-brand)] hover:text-[var(--accent-brand)] transition-colors"
+                      className="group/link inline-flex items-center gap-1.5 min-h-[44px] text-[14px] font-semibold text-[var(--color-ink)] hover:text-[var(--color-ember)] transition-colors"
                     >
                       <span>{item.ctaLabel}</span>
-                      <ArrowUpRight className="size-4 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+                      <ArrowUpRight className="size-4 text-[var(--color-ember)] transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
                     </Link>
                   </div>
                 </div>

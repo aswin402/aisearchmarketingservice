@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Syne } from "next/font/google";
+import { Inter, Newsreader } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/data/site";
@@ -10,23 +10,23 @@ import { ScrollProgressBar } from "@/components/motion/ScrollPrimitives";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildOrganizationGraph } from "@/lib/seo";
 
-const syne = Syne({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-display",
+  weight: ["400", "500", "600"],
+  variable: "--font-inter",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
+const flechaSubstitute = Newsreader({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-body",
+  weight: ["500"],
+  variable: "--font-flecha",
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#161c1a",
-  colorScheme: "dark",
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
 export const metadata: Metadata = {
@@ -51,6 +51,19 @@ export const metadata: Metadata = {
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
   publisher: siteConfig.name,
+  icons: {
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
+  },
+  manifest: "/site.webmanifest",
+  appleWebApp: {
+    title: siteConfig.shortName,
+  },
   alternates: {
     canonical: "/",
   },
@@ -66,7 +79,7 @@ export const metadata: Metadata = {
         url: "/images/hero-ai-search.jpg",
         width: 1600,
         height: 900,
-        alt: "AI Search Marketing Service optical retrieval engine",
+        alt: "AI Search Marketing Service precision optical retrieval workbench",
       },
     ],
   },
@@ -98,17 +111,17 @@ export default function RootLayout({
       lang="en"
       className={cn(
         "h-full antialiased",
-        syne.variable,
-        dmSans.variable
+        inter.variable,
+        flechaSubstitute.variable
       )}
     >
-      <body className="min-h-full flex flex-col bg-[var(--bg)] text-[var(--ink)] font-sans">
+      <body className="min-h-full flex flex-col bg-[var(--color-paper)] text-[var(--color-ink)] font-sans">
         <JsonLd data={buildOrganizationGraph()} />
         <Providers>
           <ScrollProgressBar />
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-[var(--accent-brand)] focus:text-[var(--accent-ink)] focus:px-4 focus:py-2 focus:font-medium"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-[12px] focus:bg-[var(--color-ember)] focus:text-[var(--color-paper)] focus:px-4 focus:py-2 focus:font-semibold"
           >
             Skip to main content
           </a>

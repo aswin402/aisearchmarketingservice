@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#000710"/>
+  <!-- Architectural outer retrieval frame -->
+  <rect x="76" y="76" width="360" height="360" rx="56" stroke="#ffffff" stroke-opacity="0.22" stroke-width="14"/>
+  <!-- Precision geometric AI search aperture (stylized A + optical reticle) -->
+  <path d="M148 372L236 132H276L364 372H316L256 196L196 372H148Z" fill="#ffffff"/>
+  <!-- Crossbar split revealing the focal Ember citation spark -->
+  <rect x="174" y="294" width="54" height="32" rx="6" fill="#ffffff"/>
+  <rect x="284" y="294" width="54" height="32" rx="6" fill="#ffffff"/>
+  <!-- Single vivid Ember (#ff5900) optical citation spark -->
+  <rect x="234" y="282" width="44" height="56" rx="10" fill="#ff5900"/>
+  <circle cx="256" cy="112" r="14" fill="#ff5900"/>
+</svg>

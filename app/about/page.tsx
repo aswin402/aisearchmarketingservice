@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { authors } from "@/data/authors";
 import { siteConfig } from "@/data/site";
 import { buildBreadcrumbSchema } from "@/lib/seo";
@@ -41,7 +42,7 @@ export default function AboutPage() {
   const team = Object.values(authors);
 
   return (
-    <div className="pt-28 md:pt-36 pb-24 md:pb-36">
+    <div className="bg-[var(--color-paper)]">
       <JsonLd
         data={buildBreadcrumbSchema([
           { name: "Home", path: "/" },
@@ -49,30 +50,34 @@ export default function AboutPage() {
         ])}
       />
 
-      {/* Equal-Height Hero Split with AI Research Studio Photography */}
-      <section className="page-frame pb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-          <div className="lg:col-span-7 bg-[var(--surface)] p-7 md:p-10 flex flex-col justify-between gap-6">
-            <div className="flex flex-col gap-5">
-              <span className="text-[length:var(--step-small)] font-medium text-[var(--accent-brand)]">
+      {/* Equal-Height Hero Split */}
+      <section className="page-frame pt-12 pb-16 md:pt-16 md:pb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+          <div className="lg:col-span-7 rounded-[12px] border border-[var(--color-mist)] bg-[var(--color-fog)] p-6 md:p-8 flex flex-col justify-between gap-6">
+            <div className="flex flex-col gap-4">
+              <span className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.04em] text-[var(--color-pewter)]">
+                <span className="size-1.5 rounded-full bg-[var(--color-ember)]" />
                 About the Practice · {siteConfig.domain}
               </span>
-              <h1 className="font-display font-extrabold leading-[0.94] tracking-[-0.035em] text-[clamp(2.3rem,5vw,4.5rem)] text-[var(--ink)]">
+              <h1 className="font-flecha-display text-[clamp(2.3rem,4.5vw,3.8rem)] leading-[1.06] tracking-[-0.03em] text-[var(--color-ink)]">
                 Built for how buyers actually retrieve answers
               </h1>
-              <p className="text-[length:var(--step-lead)] leading-[1.45] text-[var(--ink)] max-w-[50ch]">
+              <p className="text-[18px] leading-[1.48] text-[var(--color-ink)] max-w-[50ch]">
                 AI Search Marketing Service is a specialist Generative Engine Optimization and Answer Engine Optimization consultancy operating across New York and London.
               </p>
-              <p className="text-[length:var(--step-body)] leading-[1.65] text-[var(--ink)] max-w-[54ch]">
+              <p className="text-[15.5px] leading-[1.6] text-[var(--color-graphite)] max-w-[54ch]">
                 We started the practice because traditional SEO agencies kept selling high-volume blog calendars while their clients quietly disappeared from ChatGPT Search, Perplexity, Claude, and Google AI Overviews. We combine technical search engineering, disciplined human editing, and multi-engine telemetry so brands earn verifiable citations that compound into real pipeline.
               </p>
             </div>
             <div className="pt-2">
               <Button
                 asChild
-                className="h-12 px-7 rounded-none bg-[var(--accent-brand)] text-[var(--accent-ink)] font-medium hover:bg-[var(--ink)] hover:text-[var(--bg)]"
+                className="h-11 px-5 rounded-[12px] bg-[var(--color-ember)] text-[var(--color-paper)] font-semibold text-[14px] hover:bg-[#e04f00]"
               >
-                <Link href="/contact">Speak with a Partner</Link>
+                <Link href="/contact">
+                  <span>Speak with a partner</span>
+                  <ArrowRight className="size-4 ml-1.5" />
+                </Link>
               </Button>
             </div>
           </div>
@@ -80,8 +85,8 @@ export default function AboutPage() {
           <div className="lg:col-span-5 flex">
             <ParallaxImageFrame
               src="/images/ai-case-enterprise.jpg"
-              alt="Serene AI search research studio with forest-black compute towers and frosted jade glass panels"
-              aspectClassName="w-full min-h-[380px] h-full"
+              alt="Stepped white concrete and frosted clear glass architectural miniature with a single vivid orange optical light line"
+              aspectClassName="w-full min-h-[340px] h-full"
               priority
               sizes="(max-width: 1024px) 100vw, 42vw"
             />
@@ -90,44 +95,48 @@ export default function AboutPage() {
       </section>
 
       {/* Equal-Height Practice Leadership */}
-      <section className="bg-[var(--surface)] py-20">
-        <div className="page-frame flex flex-col gap-12">
+      <section className="bg-[var(--color-fog)] py-16 md:py-20 border-y border-[var(--color-mist)]/50">
+        <div className="page-frame flex flex-col gap-10">
           <div className="flex flex-col gap-2">
-            <h2 className="font-display text-[length:var(--step-head)] font-bold text-[var(--ink)]">
+            <span className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.04em] text-[var(--color-pewter)]">
+              <span className="size-1.5 rounded-full bg-[var(--color-ember)]" />
+              Partners & Engineers
+            </span>
+            <h2 className="type-heading-lg text-[var(--color-ink)]">
               Practice leadership
             </h2>
-            <p className="text-[length:var(--step-body)] text-[var(--ink)] max-w-[52ch]">
+            <p className="text-[16px] text-[var(--color-graphite)] max-w-[54ch]">
               Senior engineers and editors work directly on every audit and retainer, never handed off to junior account coordinators.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
             {team.map((member) => (
               <article
                 key={member.slug}
                 id={member.slug}
-                className="h-full bg-[var(--bg)] p-7 md:p-8 flex flex-col justify-between gap-6"
+                className="h-full rounded-[12px] border border-[var(--color-mist)] bg-[var(--color-paper)] p-6 md:p-7 flex flex-col justify-between gap-6"
               >
                 <div className="flex flex-col gap-3">
-                  <span className="text-[14px] font-medium text-[var(--accent-brand)]">
+                  <span className="w-fit rounded-[6px] bg-[var(--color-fog)] px-2.5 py-0.5 text-[12px] font-semibold text-[var(--color-ink)]">
                     {member.role}
                   </span>
-                  <h3 className="font-display text-[length:var(--step-lead)] font-bold text-[var(--ink)]">
+                  <h3 className="text-[20px] font-semibold tracking-[-0.015em] text-[var(--color-ink)]">
                     {member.name}
                   </h3>
-                  <p className="text-[length:var(--step-small)] leading-relaxed text-[var(--ink)]">
+                  <p className="text-[14px] leading-[1.5] text-[var(--color-ink)] font-medium">
                     {member.credentials}
                   </p>
-                  <p className="text-[length:var(--step-small)] leading-relaxed text-[var(--muted-ink)]">
+                  <p className="text-[14px] leading-[1.55] text-[var(--color-graphite)]">
                     {member.bio}
                   </p>
                 </div>
 
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-1.5">
                   {member.focusAreas.map((area) => (
                     <span
                       key={area}
-                      className="bg-[var(--surface)] px-3 py-1.5 text-[13px] text-[var(--ink)]"
+                      className="rounded-[6px] border border-[var(--color-mist)] bg-[var(--color-fog)] px-2.5 py-1 text-[12px] font-medium text-[var(--color-ink)]"
                     >
                       {area}
                     </span>
@@ -142,22 +151,22 @@ export default function AboutPage() {
       {/* Equal-Height Editorial Standards */}
       <section
         id="editorial-standards"
-        className="py-20 bg-[var(--bg)] scroll-mt-24"
+        className="py-16 md:py-20 bg-[var(--color-paper)] scroll-mt-24"
       >
-        <div className="page-frame flex flex-col gap-10">
-          <h2 className="font-display text-[length:var(--step-head)] font-bold text-[var(--ink)]">
+        <div className="page-frame flex flex-col gap-8">
+          <h2 className="type-heading-lg text-[var(--color-ink)]">
             Editorial & technical standards
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
             {STANDARDS.map((item) => (
               <div
                 key={item.title}
-                className="h-full bg-[var(--surface)] p-7 md:p-8 flex flex-col gap-3"
+                className="h-full rounded-[12px] border border-[var(--color-mist)] bg-[var(--color-fog)] p-6 md:p-7 flex flex-col gap-2.5"
               >
-                <h3 className="font-display text-[length:var(--step-lead)] font-bold text-[var(--ink)]">
+                <h3 className="text-[19px] font-semibold tracking-[-0.015em] text-[var(--color-ink)]">
                   {item.title}
                 </h3>
-                <p className="text-[length:var(--step-body)] leading-relaxed text-[var(--ink)]">
+                <p className="text-[15px] leading-[1.55] text-[var(--color-graphite)]">
                   {item.detail}
                 </p>
               </div>

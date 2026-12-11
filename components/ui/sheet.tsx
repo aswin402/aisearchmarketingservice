@@ -36,7 +36,7 @@ function SheetOverlay({
     <SheetPrimitive.Overlay
       data-slot="sheet-overlay"
       className={cn(
-        "fixed inset-0 z-50 bg-[#161c1a]/70 transition-opacity duration-200",
+        "fixed inset-0 z-50 bg-[#000710]/50 backdrop-blur-[2px] transition-opacity duration-200",
         className
       )}
       {...props}

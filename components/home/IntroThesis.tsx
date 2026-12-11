@@ -2,17 +2,20 @@
 
 import React, { useRef } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import { ArrowUpRight } from "lucide-react";
 import { homepageData } from "@/data/homepage";
 import { siteConfig } from "@/data/site";
-import {
-  ChoreographedReveal,
-  InkFillStatement,
-} from "@/components/motion/ScrollPrimitives";
+import { InkFillStatement } from "@/components/motion/ScrollPrimitives";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const ENGINE_DETAILS: Record<string, string> = {
   chatgpt:
-    "Live web retrieval paired with third-party reviews, transparent pricing tables, and OAI-SearchBot access.",
+    "Live web retrieval paired with third-party reviews, transparent pricing tables, and verified OAI-SearchBot access.",
   aio: "Query fan-out synthesis drawing from answer-first H2 passages, clean SSR HTML, and linked entity graphs.",
   perplexity:
     "Numbered inline footnotes prioritizing dated primary benchmarks, clean HTML tables, and PerplexityBot reach.",
@@ -24,109 +27,151 @@ const ENGINE_DETAILS: Record<string, string> = {
 
 export function IntroThesis() {
   const sectionRef = useRef<HTMLElement>(null);
+  const stackRef = useRef<HTMLDivElement>(null);
   const prefersReduced = useReducedMotion();
+
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start center", "end end"],
   });
 
-  const rightOffsetY = useTransform(scrollYProgress, [0, 1], [18, -18]);
+  useGSAP(
+    () => {
+      const root = sectionRef.current;
+      const stack = stackRef.current;
+      if (!root || !stack) return;
+
+      const cards = stack.querySelectorAll<HTMLElement>("[data-engine-card]");
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          cards,
+          { opacity: 0, y: 24 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.68,
+            stagger: 0.08,
+            ease: "power3.out",
+            clearProps: "transform",
+            scrollTrigger: {
+              trigger: stack,
+              start: "top 84%",
+              once: true,
+            },
+          }
+        );
+      });
+
+      return () => mm.revert();
+    },
+    { scope: sectionRef }
+  );
 
   return (
     <section
       ref={sectionRef}
       aria-labelledby="intro-thesis-heading"
-      className="py-24 md:py-32 bg-[var(--bg)]"
+      className="py-16 md:py-20 bg-[var(--color-paper)]"
     >
-      {/* Equal 50/50 Split: Sticky Left Thesis + Scrolling Right 5-Engine Parallax Stack */}
-      <div className="page-frame grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-start">
-        <div className="lg:sticky lg:top-28 flex flex-col gap-6 bg-[var(--surface)] p-7 md:p-10">
-          <ChoreographedReveal>
+      {/* Equal 50/50 Split: Sticky Left Thesis + Scrolling Right 5-Engine Architecture Stack */}
+      <div className="page-frame grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-start">
+        <div className="lg:sticky lg:top-28 flex flex-col gap-6 rounded-[12px] border border-[var(--color-mist)] bg-[var(--color-fog)] p-6 md:p-8">
+          <div className="flex flex-col gap-2">
+            <span className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.04em] text-[var(--color-pewter)]">
+              <span className="size-1.5 rounded-full bg-[var(--color-ember)]" />
+              Why Search Shifted
+            </span>
             <h2
               id="intro-thesis-heading"
-              className="font-display text-[length:var(--step-head)] font-bold leading-[0.98] tracking-[-0.03em] text-[var(--ink)] max-w-[14ch]"
+              className="type-heading-lg text-[var(--color-ink)] max-w-[14ch]"
             >
               {homepageData.intro.heading}
             </h2>
-          </ChoreographedReveal>
+          </div>
 
           <InkFillStatement
             text={homepageData.intro.leadParagraph}
-            className="max-w-[38ch]"
+            className="max-w-[40ch] font-medium"
           />
 
-          <div className="flex flex-col gap-4 max-w-[52ch]">
+          <div className="flex flex-col gap-3.5 max-w-[56ch]">
             {homepageData.intro.bodyParagraphs.map((paragraph, idx) => (
               <p
                 key={idx}
-                className="text-[length:var(--step-body)] leading-[1.6] text-[var(--ink)]"
+                className="text-[15px] leading-[1.58] text-[var(--color-graphite)]"
               >
                 {paragraph}
               </p>
             ))}
           </div>
 
-          {/* Scroll-linked thesis reading progress bar */}
+          {/* Scroll-linked reading progress hairline */}
           <div className="pt-2 flex flex-col gap-4">
             <div
               aria-hidden="true"
-              className="w-full h-[3px] bg-[var(--bg)] overflow-hidden"
+              className="w-full h-[2px] rounded-full bg-[var(--color-mist)]/50 overflow-hidden"
             >
               <motion.div
                 style={{
                   scaleX: prefersReduced ? 1 : scrollYProgress,
                 }}
-                className="h-full origin-left bg-[var(--accent-brand)]"
+                className="h-full origin-left bg-[var(--color-ember)]"
               />
             </div>
 
             <Link
               href={homepageData.intro.linkHref}
-              className="inline-block w-fit text-[length:var(--step-body)] font-medium text-[var(--ink)] underline underline-offset-[6px] decoration-[var(--accent-brand)] decoration-2 hover:text-[var(--accent-brand)] transition-colors"
+              className="group inline-flex items-center gap-1.5 w-fit text-[14px] font-semibold text-[var(--color-ember)] hover:text-[var(--color-ink)] transition-colors"
             >
-              {homepageData.intro.linkLabel}
+              <span>{homepageData.intro.linkLabel}</span>
+              <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </div>
         </div>
 
-        {/* Right scrolling 5-engine telemetry stack with subtle scroll parallax */}
-        <motion.div
-          style={prefersReduced ? undefined : { y: rightOffsetY }}
-          className="flex flex-col gap-4 will-change-transform"
-        >
-          <div className="bg-[var(--surface)] p-7 md:p-8 flex flex-col gap-2">
-            <h3 className="font-display text-[length:var(--step-lead)] font-bold tracking-[-0.02em] text-[var(--ink)]">
+        {/* Right scrolling 5-engine architecture stack */}
+        <div ref={stackRef} className="flex flex-col gap-4">
+          <div
+            data-engine-card
+            className="rounded-[12px] border border-[var(--color-mist)] bg-[var(--color-paper)] p-6 flex flex-col gap-1.5"
+          >
+            <h3 className="type-heading-sm text-[var(--color-ink)]">
               Five retrieval engines tracked
             </h3>
-            <p className="text-[length:var(--step-body)] text-[var(--ink)] leading-relaxed">
-              Every program audits crawl health, passage extraction, and explicit citation share across the full live discovery stack.
+            <p className="text-[14px] text-[var(--color-graphite)] leading-[1.5]">
+              Every program audits crawl health, passage extraction, and explicit citation share across the live discovery stack.
             </p>
           </div>
 
           {siteConfig.aiEngines.map((engine) => (
             <div
               key={engine.id}
-              className="bg-[var(--surface)] p-6 md:p-7 flex flex-col gap-3 transition-colors duration-200 hover:bg-[var(--surface-raised)]"
+              data-engine-card
+              className="rounded-[12px] border border-[var(--color-mist)] bg-[var(--color-paper)] p-6 flex flex-col gap-2.5 transition-colors duration-200 hover:border-[var(--color-ink)]"
             >
-              <div className="flex flex-wrap items-baseline justify-between gap-3">
-                <span className="font-display text-[length:var(--step-lead)] font-bold text-[var(--ink)]">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <span className="text-[18px] font-semibold tracking-[-0.015em] text-[var(--color-ink)]">
                   {engine.name}
                 </span>
-                <span className="tabular-nums text-[length:var(--step-small)] font-semibold bg-[var(--bg)] text-[var(--accent-brand)] px-3 py-1">
+                <span className="tabular-nums rounded-[6px] bg-[var(--color-fog)] border border-[var(--color-mist)] px-2.5 py-0.5 text-[12px] font-semibold text-[var(--color-ink)]">
                   {Math.round(engine.shareWeight * 100)}% panel weight
                 </span>
               </div>
 
-              <p className="text-[length:var(--step-body)] text-[var(--ink)] leading-relaxed">
+              <p className="text-[14.5px] text-[var(--color-graphite)] leading-[1.5]">
                 {ENGINE_DETAILS[engine.id]}
               </p>
 
-              <span className="text-[length:var(--step-small)] text-[var(--muted-ink)]">
-                Primary crawler: {engine.crawler}
+              <span className="text-[12px] font-medium text-[var(--color-pewter)]">
+                Primary crawler:{" "}
+                <strong className="font-semibold text-[var(--color-ink)]">
+                  {engine.crawler}
+                </strong>
               </span>
             </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

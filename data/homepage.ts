@@ -2,7 +2,7 @@ export const homepageData = {
   hero: {
     image: "/images/hero-ai-search.jpg",
     imageAlt:
-      "Sculptural dark obsidian and optical glass AI search waveguide array illuminated by crisp natural daylight inside a deep green-black research chamber",
+      "High-key white architectural concrete workbench with brushed aluminum mounts, crystal optical retrieval prisms, and a single vivid orange focal spark",
     supportingSentence:
       "We help B2B and direct brands earn verifiable citations, recommendations, and pipeline inside ChatGPT Search, Perplexity, Claude, Gemini, and Google AI Overviews.",
     primaryActionLabel: "Run AI Audit",
@@ -28,7 +28,7 @@ export const homepageData = {
       "Structured entity graphs, unhurried prose, and verified source provenance replace high-volume keyword filler.",
     image: "/images/parallax-neural-graph.jpg",
     imageAlt:
-      "Physical 3D mineral-jade glass AI knowledge graph sculpture linked by titanium rods beside warm-bone archival folios on dark obsidian stone",
+      "Physical 3D matte-white ceramic and frosted glass AI knowledge graph sculpture linked by brushed steel rods around a vivid orange focal sphere",
   },
   showcase: {
     heading: "Four retrieval pillars",
@@ -40,28 +40,28 @@ export const homepageData = {
         subtitle: "Answer-first pages built for passage extraction",
         href: "/services/generative-engine-optimization",
         image: "/images/ai-pillar-citation.jpg",
-        imageAlt: "Precision optical lenses converging mineral-jade light beams through stacked frosted glass prisms",
+        imageAlt: "Precision clear optical glass prisms and brushed silver lens ring on white concrete illuminated by an orange calibration line",
       },
       {
         title: "Entity Consensus",
         subtitle: "Off-site authority models verify before recommending",
         href: "/services/entity-digital-pr",
         image: "/images/ai-pillar-entity.jpg",
-        imageAlt: "Floating dark obsidian compute monoliths interconnected by mineral-jade fiber-optic lattice tubes",
+        imageAlt: "Isometric grid of matte-white ceramic and brushed aluminum modular blocks linked by an orange optical fiber connector",
       },
       {
         title: "Crawler Infrastructure",
         subtitle: "SSR HTML, robots.txt, llms.txt, and @graph JSON-LD",
         href: "/services/technical-ai-seo",
         image: "/images/ai-pillar-crawler.jpg",
-        imageAlt: "Anodized dark green-black AI compute blades with titanium cooling fins and mineral-jade optical fiber lines",
+        imageAlt: "Sleek white-anodized AI compute blade with brushed silver cooling fins and a recessed orange optical status slit on concrete",
       },
       {
         title: "Model Telemetry",
         subtitle: "Share of Model and citation leakage tracking",
         href: "/services/ai-visibility-audits",
         image: "/images/ai-pillar-telemetry.jpg",
-        imageAlt: "Cylindrical glass optical telemetry scanner projecting mineral-jade measurement grids onto dark basalt strata",
+        imageAlt: "Brushed aluminum cylindrical optical scanner lens projecting an orange calibration hairline onto frosted white acrylic",
       },
     ],
   },

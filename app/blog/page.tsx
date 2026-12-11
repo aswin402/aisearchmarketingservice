@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { getAllBlogPosts } from "@/lib/content";
 import { buildBreadcrumbSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -16,7 +17,7 @@ export default function BlogIndexPage() {
   const posts = getAllBlogPosts();
 
   return (
-    <div className="pt-28 md:pt-36 pb-24 md:pb-36">
+    <div className="bg-[var(--color-paper)] pt-12 pb-20 md:pt-16 md:pb-24">
       <JsonLd
         data={buildBreadcrumbSchema([
           { name: "Home", path: "/" },
@@ -24,26 +25,31 @@ export default function BlogIndexPage() {
         ])}
       />
 
-      <section className="page-frame flex flex-col gap-12 md:gap-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-          <div className="lg:col-span-8 flex flex-col gap-5">
-            <h1 className="font-display font-extrabold leading-[0.94] tracking-[-0.035em] text-[clamp(2.5rem,6vw,5.2rem)] text-[var(--ink)]">
+      <section className="page-frame flex flex-col gap-10 md:gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+          <div className="lg:col-span-8 flex flex-col gap-3.5">
+            <span className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.04em] text-[var(--color-pewter)]">
+              <span className="size-1.5 rounded-full bg-[var(--color-ember)]" />
+              Editorial Field Guides
+            </span>
+            <h1 className="font-flecha-display text-[clamp(2.5rem,4.8vw,4.2rem)] leading-[1.05] tracking-[-0.03em] text-[var(--color-ink)]">
               AI search field guides
             </h1>
-            <p className="text-[18px] md:text-[20px] leading-[1.55] text-[var(--muted-ink)] max-w-[54ch]">
+            <p className="text-[18px] leading-[1.5] text-[var(--color-graphite)] max-w-[58ch]">
               Concrete technical playbooks on crawler architecture, RAG passage design, connected schema, and attribution, written and edited by practitioners without automated filler.
             </p>
           </div>
-          <div className="lg:col-span-4 flex lg:justify-end gap-6">
+          <div className="lg:col-span-4 flex flex-wrap lg:justify-end gap-5 text-[14px]">
             <Link
               href="/research"
-              className="text-[15px] font-medium text-[var(--accent-brand)] underline underline-offset-4 hover:text-[var(--ink)]"
+              className="inline-flex items-center gap-1 font-semibold text-[var(--color-ember)] hover:text-[var(--color-ink)]"
             >
-              Read original studies
+              <span>Original studies</span>
+              <ArrowUpRight className="size-4" />
             </Link>
             <Link
               href="/glossary"
-              className="text-[15px] font-medium text-[var(--muted-ink)] underline underline-offset-4 hover:text-[var(--ink)]"
+              className="font-semibold text-[var(--color-ink)] underline underline-offset-4 decoration-[var(--color-mist)] hover:decoration-[var(--color-ink)]"
             >
               AI Search Glossary
             </Link>

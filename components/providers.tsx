@@ -2,9 +2,13 @@
 
 import React, { useEffect } from "react";
 import { MotionConfig } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { Toaster } from "sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
+
+gsap.registerPlugin(ScrollTrigger);
 
 function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
@@ -13,19 +17,21 @@ function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
     if (reduced || coarse) return;
 
     const lenis = new Lenis({
-      lerp: 0.11,
+      lerp: 0.1,
       smoothWheel: true,
     });
 
-    let rafId = 0;
-    const raf = (time: number) => {
-      lenis.raf(time);
-      rafId = window.requestAnimationFrame(raf);
+    lenis.on("scroll", ScrollTrigger.update);
+
+    const tick = (time: number) => {
+      lenis.raf(time * 1000);
     };
-    rafId = window.requestAnimationFrame(raf);
+
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
 
     return () => {
-      window.cancelAnimationFrame(rafId);
+      gsap.ticker.remove(tick);
       lenis.destroy();
     };
   }, []);
@@ -42,10 +48,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
           position="bottom-right"
           toastOptions={{
             style: {
-              background: "var(--surface)",
-              color: "var(--ink)",
-              border: "none",
-              borderRadius: "0px",
+              background: "#ffffff",
+              color: "#000000",
+              border: "1px solid #b9bbc6",
+              borderRadius: "12px",
+              boxShadow: "0 12px 32px rgba(0, 7, 16, 0.08)",
             },
           }}
         />

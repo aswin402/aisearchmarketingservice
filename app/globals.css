@@ -2,14 +2,25 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
-
 @theme inline {
+  /* Brex Design System — Core Colors */
+  --color-ember: #ff5900;
+  --color-abyss: #000710;
+  --color-carbon: #15191e;
+  --color-ink: #000000;
+  --color-paper: #ffffff;
+  --color-fog: #f3f3f7;
+  --color-mist: #b9bbc6;
+  --color-steel: #8b8d98;
+  --color-pewter: #6f737b;
+  --color-graphite: #60646c;
+
+  /* Semantic Mappings */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-flecha), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -26,66 +37,106 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
-  --radius-xl: 0px;
-  --radius-2xl: 0px;
-  --radius-3xl: 0px;
-  --radius-4xl: 0px;
+
+  /* Brex Border Radius Tokens (6px tags, 12px cards/buttons/inputs) */
+  --radius-sm: 6px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  --radius-xl: 12px;
+  --radius-2xl: 12px;
+  --radius-3xl: 12px;
+  --radius-4xl: 12px;
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* 60-30-10 Palette — Green-Black, Warm Bone, Mineral Pale Jade */
-  --bg: #161c1a;
-  --surface: #1f2725;
-  --surface-raised: #27312e;
-  --ink: #e3e2da;
-  --muted-ink: #9ca39b;
-  --accent-brand: #9fc7b8;
-  --accent-ink: #161c1a;
+  /* Brex Style Reference — White Concrete, Single Ember */
+  --color-ember: #ff5900;
+  --color-abyss: #000710;
+  --color-carbon: #15191e;
+  --color-ink: #000000;
+  --color-paper: #ffffff;
+  --color-fog: #f3f3f7;
+  --color-mist: #b9bbc6;
+  --color-steel: #8b8d98;
+  --color-pewter: #6f737b;
+  --color-graphite: #60646c;
 
-  /* Inverted Editorial Bone Field (used for chapters & footer close) */
-  --field-bone: #e3e2da;
-  --field-bone-surface: #d7d6cd;
-  --field-bone-ink: #161c1a;
-  --field-bone-muted: #4b5450;
+  /* Surfaces */
+  --surface-paper-canvas: #ffffff;
+  --surface-fog-section: #f3f3f7;
+  --surface-card-surface: #ffffff;
+  --surface-dark-chrome: #15191e;
+  --surface-abyss-footer: #000710;
+
+  /* Unified Project Aliases mapped to Brex Light Tokens */
+  --bg: #ffffff;
+  --surface: #f3f3f7;
+  --surface-raised: #e8e9f0;
+  --ink: #000000;
+  --muted-ink: #60646c;
+  --caption-ink: #6f737b;
+  --steel-ink: #8b8d98;
+  --accent-brand: #ff5900;
+  --accent-ink: #ffffff;
+  --hairline: #b9bbc6;
+
+  /* Dark Footer / Bookend Tokens (Abyss #000710) */
+  --field-dark: #000710;
+  --field-dark-chrome: #15191e;
+  --field-dark-ink: #ffffff;
+  --field-dark-muted: #b9bbc6;
 
   /* Semantic shadcn/ui mappings */
-  --background: #161c1a;
-  --foreground: #e3e2da;
-  --card: #1f2725;
-  --card-foreground: #e3e2da;
-  --popover: #1f2725;
-  --popover-foreground: #e3e2da;
-  --primary: #9fc7b8;
-  --primary-foreground: #161c1a;
-  --secondary: #1f2725;
-  --secondary-foreground: #e3e2da;
-  --muted: #1f2725;
-  --muted-foreground: #9ca39b;
-  --accent: #27312e;
-  --accent-foreground: #e3e2da;
-  --destructive: #d46a5e;
-  --border: #2c3734;
-  --input: #27312e;
-  --ring: #9fc7b8;
-  --radius: 0rem;
+  --background: #ffffff;
+  --foreground: #000000;
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --popover: #ffffff;
+  --popover-foreground: #000000;
+  --primary: #ff5900;
+  --primary-foreground: #ffffff;
+  --secondary: #f3f3f7;
+  --secondary-foreground: #000000;
+  --muted: #f3f3f7;
+  --muted-foreground: #60646c;
+  --accent: #f3f3f7;
+  --accent-foreground: #000000;
+  --destructive: #d9381e;
+  --border: #b9bbc6;
+  --input: #b9bbc6;
+  --ring: #ff5900;
+  --radius: 0.75rem;
 
-  /* Fluid Type Scale (5 disciplined steps) */
-  --step-small: 0.9375rem;
-  --step-body: 1.0625rem;
-  --step-lead: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
-  --step-head: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
-  --step-monument: clamp(2.05rem, 9.1vw, 9.2rem);
+  /* Named Radii */
+  --radius-tags: 6px;
+  --radius-cards: 12px;
+  --radius-inputs: 12px;
+  --radius-buttons: 12px;
 
-  /* Motion Timing Tokens */
+  /* Brex Type Scale */
+  --text-caption: 12px;
+  --text-body-sm: 14px;
+  --text-body: 16px;
+  --text-subheading: 20px;
+  --text-heading-sm: 24px;
+  --text-heading: 36px;
+  --text-heading-lg: 48px;
+  --text-display: clamp(2.5rem, 4.6vw, 4.5rem);
+
+  /* Compatibility Fluid Scale */
+  --step-small: 0.875rem;
+  --step-body: 1rem;
+  --step-lead: 1.25rem;
+  --step-head: clamp(2rem, 3.2vw, 3rem);
+  --step-monument: clamp(2.6rem, 4.8vw, 4.5rem);
+
+  /* Layout Rhythm */
+  --page-max-width: 1200px;
+  --page-margin: clamp(20px, 3vw, 32px);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
-  --page-margin: clamp(20px, 2.5vw, 32px);
 }
 
 @layer base {
@@ -94,17 +145,19 @@
   }
 
   html {
-    background-color: var(--bg);
-    color: var(--ink);
-    font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-feature-settings: "calt" 0, "liga" 0, "ss03", "cv01", "cv05" 0, "cv10", "ss01" 0, "zero" 0;
     scroll-behavior: auto;
   }
 
   body {
-    background-color: var(--bg);
-    color: var(--ink);
-    font-size: var(--step-body);
-    line-height: 1.55;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
     overflow-x: clip;
   }
 
@@ -112,6 +165,7 @@
   h2,
   h3,
   h4 {
+    color: var(--color-ink);
     text-wrap: balance;
   }
 
@@ -125,27 +179,89 @@
   }
 
   ::selection {
-    background-color: var(--accent-brand);
-    color: var(--accent-ink);
+    background-color: var(--color-ember);
+    color: var(--color-paper);
   }
 }
 
 .page-frame {
   width: 100%;
-  max-width: 1440px;
+  max-width: 1200px;
   margin-inline: auto;
   padding-inline: var(--page-margin);
+}
+
+/* Selective Flecha-style hero display face (>=48px hero statements only) */
+.font-flecha-display {
+  font-family: var(--font-flecha), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-feature-settings: "calt" 0, "cv01", "cv05" 0, "cv10", "liga" 0, "ss01" 0, "ss03", "zero" 0;
+}
+
+/* Brex compressed Inter heading classes */
+.type-display {
+  font-size: clamp(2.5rem, 4.8vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+.type-heading-lg {
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+
+.type-heading {
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+.type-heading-sm {
+  font-size: 1.5rem;
+  line-height: 1.33;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+.type-subheading {
+  font-size: 1.25rem;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Editorial Markdown Prose Styling (Articles, Research, Case Studies) */
+/* Brex flat hairline card & input utilities (no resting drop shadow) */
+.brex-card {
+  background-color: var(--color-paper);
+  border: 1px solid var(--color-mist);
+  border-radius: 12px;
+}
+
+.brex-card-fog {
+  background-color: var(--color-fog);
+  border: 1px solid var(--color-mist);
+  border-radius: 12px;
+}
+
+.brex-tag {
+  border-radius: 6px;
+}
+
+/* Editorial Markdown Prose Styling — Brex White Concrete + Single Ember */
 .editorial-prose {
-  color: var(--ink);
-  font-size: var(--step-body);
-  line-height: 1.68;
+  color: var(--color-graphite);
+  font-size: 16px;
+  line-height: 1.65;
+  letter-spacing: -0.01em;
 }
 
 .editorial-prose > * + * {
@@ -153,54 +269,57 @@
 }
 
 .editorial-prose h2 {
-  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-  font-size: clamp(1.5rem, 2.2vw, 2.15rem);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.025em;
-  color: var(--ink);
-  margin-top: 3.25rem;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.5rem, 2.2vw, 2.125rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  margin-top: 3rem;
   margin-bottom: 1rem;
-  scroll-margin-top: 6rem;
+  scroll-margin-top: 7rem;
 }
 
 .editorial-prose h3 {
-  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-  font-size: clamp(1.2rem, 1.5vw, 1.45rem);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-  color: var(--ink);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.33;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
   margin-top: 2.25rem;
   margin-bottom: 0.75rem;
-  scroll-margin-top: 6rem;
+  scroll-margin-top: 7rem;
 }
 
 .editorial-prose p {
-  color: var(--ink);
-  max-width: 68ch;
+  color: var(--color-graphite);
+  max-width: 64ch;
 }
 
 .editorial-prose strong {
   font-weight: 600;
-  color: var(--ink);
+  color: var(--color-ink);
 }
 
+/* Brex Rule: Inline body links use Ink with underline — never Ember */
 .editorial-prose a {
-  color: var(--accent-brand);
+  color: var(--color-ink);
   text-decoration: underline;
   text-underline-offset: 4px;
   text-decoration-thickness: 1.5px;
+  text-decoration-color: var(--color-mist);
+  transition: text-decoration-color 180ms ease;
 }
 
 .editorial-prose a:hover {
-  color: var(--ink);
+  text-decoration-color: var(--color-ink);
 }
 
 .editorial-prose ul,
 .editorial-prose ol {
   padding-left: 1.35rem;
-  max-width: 66ch;
+  max-width: 64ch;
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
@@ -215,55 +334,63 @@
 }
 
 .editorial-prose li::marker {
-  color: var(--accent-brand);
+  color: var(--color-ember);
 }
 
 .editorial-prose blockquote {
-  background-color: var(--surface);
-  border-left: 4px solid var(--accent-brand);
+  background-color: var(--color-fog);
+  border-left: 3px solid var(--color-ember);
+  border-radius: 0 12px 12px 0;
   padding: 1.25rem 1.5rem;
-  color: var(--ink);
+  color: var(--color-ink);
   margin-block: 2rem;
 }
 
 .editorial-prose blockquote p {
   margin: 0;
+  color: var(--color-ink);
 }
 
 .editorial-prose table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   margin-block: 2rem;
-  font-size: 0.95rem;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
-  background-color: var(--surface);
+  background-color: var(--color-paper);
+  border: 1px solid var(--color-mist);
+  border-radius: 12px;
+  overflow: hidden;
 }
 
 .editorial-prose thead {
-  background-color: var(--surface-raised);
+  background-color: var(--color-fog);
 }
 
 .editorial-prose th {
   text-align: left;
   padding: 0.9rem 1rem;
   font-weight: 600;
-  color: var(--ink);
+  color: var(--color-ink);
+  border-bottom: 1px solid var(--color-mist);
 }
 
 .editorial-prose td {
   padding: 0.85rem 1rem;
-  color: var(--ink);
+  color: var(--color-graphite);
   vertical-align: top;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--color-fog);
 }
 
 .editorial-prose pre {
-  background-color: #101513;
-  color: var(--ink);
+  background-color: var(--color-carbon);
+  color: var(--color-paper);
   padding: 1.25rem 1.5rem;
+  border-radius: 12px;
   overflow-x: auto;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.875rem;
+  font-size: 13.5px;
   line-height: 1.65;
   margin-block: 2rem;
 }
@@ -271,17 +398,21 @@
 .editorial-prose code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.88em;
-  background-color: var(--surface);
-  color: var(--accent-brand);
-  padding: 0.12rem 0.38rem;
+  background-color: var(--color-fog);
+  color: var(--color-ink);
+  border: 1px solid var(--color-mist);
+  border-radius: 6px;
+  padding: 0.1rem 0.35rem;
 }
 
 .editorial-prose pre code {
   background-color: transparent;
-  color: var(--ink);
+  color: var(--color-paper);
+  border: 0;
   padding: 0;
 }
 
+/* Custom Range Slider styling for Brex light surfaces */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

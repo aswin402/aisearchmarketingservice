@@ -2,43 +2,51 @@
 
 import React from "react";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { homepageData } from "@/data/homepage";
+import { Button } from "@/components/ui/button";
 
 export function OneWordCtaBand() {
   return (
-    <section aria-label="Audit Call to Action">
-      <Link
-        href={homepageData.ctaBand.href}
-        className="group relative flex flex-col justify-between gap-10 md:gap-14 w-full bg-[var(--accent-brand)] text-[var(--accent-ink)] hover:bg-[var(--bg)] hover:text-[var(--accent-brand)] focus-visible:bg-[var(--bg)] focus-visible:text-[var(--accent-brand)] transition-colors duration-200 overflow-hidden py-12 md:py-16"
-      >
-        <div className="page-frame grid grid-cols-1 md:grid-cols-12 items-start gap-6">
-          <p className="md:col-span-5 text-[length:var(--step-lead)] font-medium leading-[1.3] max-w-[28ch]">
-            {homepageData.ctaBand.sentence}
-          </p>
-          <p className="md:col-span-5 text-[length:var(--step-body)] opacity-85 tabular-nums">
-            250 commercial prompts across ChatGPT Search, Perplexity, AI Overviews, Claude, and Gemini, delivered with an engineering-ready 90-day roadmap.
-          </p>
-          <div className="md:col-span-2 flex md:justify-end">
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 48 48"
-              className="size-10 md:size-12 shrink-0 transition-transform duration-300 group-hover:translate-x-1.5 group-hover:-translate-y-1.5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="3"
+    <section
+      aria-label="Audit Call to Action"
+      className="py-16 md:py-20 bg-[var(--color-paper)]"
+    >
+      <div className="page-frame">
+        <div className="rounded-[12px] border border-[var(--color-mist)] bg-[var(--color-fog)] p-8 md:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="flex flex-col gap-3 max-w-[54ch]">
+            <span className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.04em] text-[var(--color-pewter)]">
+              <span className="size-1.5 rounded-full bg-[var(--color-ember)]" />
+              Start With Real Prompt Telemetry
+            </span>
+            <h2 className="type-heading-lg text-[var(--color-ink)]">
+              {homepageData.ctaBand.sentence}
+            </h2>
+            <p className="text-[15.5px] leading-[1.55] text-[var(--color-graphite)]">
+              250 commercial buyer prompts tested across ChatGPT Search, Perplexity, Google AI Overviews, Claude, and Gemini — delivered with an engineering-ready 90-day remediation roadmap.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <Button
+              asChild
+              className="h-12 px-6 rounded-[12px] bg-[var(--color-ember)] text-[var(--color-paper)] font-semibold text-[15px] hover:bg-[#e04f00] transition-colors"
             >
-              <path d="M12 36L36 12" />
-              <path d="M16 12H36V32" />
-            </svg>
+              <Link href={homepageData.ctaBand.href}>
+                <span>Run AI Visibility Audit</span>
+                <ArrowRight className="size-4 ml-1.5" />
+              </Link>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              className="h-12 px-5 rounded-[12px] border-[var(--color-mist)] bg-[var(--color-paper)] text-[var(--color-ink)] font-semibold text-[15px] hover:bg-[var(--color-fog)] transition-colors"
+            >
+              <Link href="/contact">Book scoping call</Link>
+            </Button>
           </div>
         </div>
-
-        <div className="page-frame">
-          <span className="block font-display font-extrabold leading-[0.82] tracking-[-0.045em] text-[clamp(4.8rem,22vw,16.5rem)] uppercase">
-            {homepageData.ctaBand.word}
-          </span>
-        </div>
-      </Link>
+      </div>
     </section>
   );
 }

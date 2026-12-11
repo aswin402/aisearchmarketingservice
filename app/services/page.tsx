@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { services } from "@/data/services";
 import { industries } from "@/data/industries";
 import { comparisons } from "@/data/comparisons";
@@ -31,7 +32,7 @@ export default function ServicesPage() {
   }));
 
   return (
-    <div className="pt-28 md:pt-36">
+    <div className="bg-[var(--color-paper)]">
       <JsonLd
         data={buildBreadcrumbSchema([
           { name: "Home", path: "/" },
@@ -40,22 +41,29 @@ export default function ServicesPage() {
       />
 
       {/* Header */}
-      <section className="page-frame pb-16 md:pb-20">
+      <section className="page-frame pt-12 pb-14 md:pt-16 md:pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-          <div className="lg:col-span-8 flex flex-col gap-5">
-            <h1 className="font-display font-extrabold leading-[0.94] tracking-[-0.035em] text-[clamp(2.4rem,5.4vw,4.8rem)] text-[var(--ink)]">
+          <div className="lg:col-span-8 flex flex-col gap-4">
+            <span className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.04em] text-[var(--color-pewter)]">
+              <span className="size-1.5 rounded-full bg-[var(--color-ember)]" />
+              Six Integrated Capabilities
+            </span>
+            <h1 className="font-flecha-display text-[clamp(2.5rem,4.8vw,4.2rem)] leading-[1.05] tracking-[-0.03em] text-[var(--color-ink)]">
               AI search services
             </h1>
-            <p className="text-[length:var(--step-body)] md:text-[length:var(--step-lead)] leading-[1.5] text-[var(--ink)] max-w-[54ch]">
+            <p className="text-[18px] leading-[1.5] text-[var(--color-graphite)] max-w-[58ch]">
               Six integrated workstreams connecting server-rendered crawl health, structured entity graphs, answer-first editorial architecture, and multi-engine Share of Model telemetry.
             </p>
           </div>
           <div className="lg:col-span-4 flex lg:justify-end">
             <Button
               asChild
-              className="h-12 px-7 rounded-none bg-[var(--accent-brand)] text-[var(--accent-ink)] font-medium hover:bg-[var(--ink)] hover:text-[var(--bg)]"
+              className="h-11 px-5 rounded-[12px] bg-[var(--color-ember)] text-[var(--color-paper)] font-semibold text-[14px] hover:bg-[#e04f00]"
             >
-              <Link href="/audit">Run AI Readiness Diagnostic</Link>
+              <Link href="/audit">
+                <span>Run AI readiness diagnostic</span>
+                <ArrowRight className="size-4 ml-1.5" />
+              </Link>
             </Button>
           </div>
         </div>
@@ -73,34 +81,39 @@ export default function ServicesPage() {
       />
 
       {/* Equal-Height Industry Vertical Playbooks */}
-      <section className="py-20 md:py-28 bg-[var(--bg)]">
-        <div className="page-frame flex flex-col gap-12">
-          <div className="flex flex-col gap-3">
-            <h2 className="font-display text-[length:var(--step-head)] font-bold tracking-[-0.03em] text-[var(--ink)]">
+      <section className="py-16 md:py-20 bg-[var(--color-paper)]">
+        <div className="page-frame flex flex-col gap-8">
+          <div className="flex flex-col gap-2">
+            <span className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.04em] text-[var(--color-pewter)]">
+              <span className="size-1.5 rounded-full bg-[var(--color-ember)]" />
+              Sector Architecture
+            </span>
+            <h2 className="type-heading-lg text-[var(--color-ink)]">
               Industry playbooks
             </h2>
-            <p className="text-[length:var(--step-body)] text-[var(--ink)] max-w-[52ch]">
+            <p className="text-[16px] text-[var(--color-graphite)] max-w-[54ch]">
               Retrieval thresholds, regulatory scrutiny, and third-party source weights shift sharply by vertical.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
             {industries.map((ind) => (
               <Link
                 key={ind.slug}
                 href={`/industries/${ind.slug}`}
-                className="group h-full bg-[var(--surface)] p-7 md:p-9 flex flex-col justify-between gap-6 hover:bg-[var(--surface-raised)] transition-colors"
+                className="group h-full rounded-[12px] border border-[var(--color-mist)] bg-[var(--color-fog)] p-6 md:p-7 flex flex-col justify-between gap-5 hover:border-[var(--color-ink)] hover:bg-[var(--color-paper)] transition-colors"
               >
-                <div className="flex flex-col gap-3">
-                  <h3 className="font-display text-[length:var(--step-lead)] font-bold text-[var(--ink)] group-hover:text-[var(--accent-brand)] transition-colors">
+                <div className="flex flex-col gap-2.5">
+                  <h3 className="text-[20px] font-semibold tracking-[-0.015em] text-[var(--color-ink)] group-hover:text-[var(--color-ember)] transition-colors">
                     {ind.name}
                   </h3>
-                  <p className="text-[length:var(--step-body)] leading-relaxed text-[var(--ink)]">
+                  <p className="text-[15px] leading-[1.55] text-[var(--color-graphite)]">
                     {ind.summary}
                   </p>
                 </div>
-                <span className="text-[length:var(--step-small)] font-medium text-[var(--accent-brand)] underline underline-offset-4">
-                  Read vertical playbook
+                <span className="inline-flex items-center gap-1 text-[14px] font-semibold text-[var(--color-ember)]">
+                  <span>Read vertical playbook</span>
+                  <ArrowUpRight className="size-4" />
                 </span>
               </Link>
             ))}
@@ -109,28 +122,29 @@ export default function ServicesPage() {
       </section>
 
       {/* Equal-Height Decision Comparisons Strip */}
-      <section className="py-20 bg-[var(--surface)]">
-        <div className="page-frame flex flex-col gap-10">
-          <h2 className="font-display text-[length:var(--step-head)] font-bold tracking-[-0.025em] text-[var(--ink)]">
+      <section className="py-16 md:py-20 bg-[var(--color-fog)]">
+        <div className="page-frame flex flex-col gap-8">
+          <h2 className="type-heading-lg text-[var(--color-ink)]">
             Decision comparisons
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
             {comparisons.map((guide) => (
               <Link
                 key={guide.slug}
                 href={`/compare/${guide.slug}`}
-                className="h-full bg-[var(--bg)] p-7 flex flex-col justify-between gap-5 hover:bg-[var(--surface-raised)] transition-colors"
+                className="group h-full rounded-[12px] border border-[var(--color-mist)] bg-[var(--color-paper)] p-6 flex flex-col justify-between gap-5 hover:border-[var(--color-ink)] transition-colors"
               >
-                <div className="flex flex-col gap-2.5">
-                  <h3 className="font-display text-[length:var(--step-lead)] font-bold text-[var(--ink)]">
+                <div className="flex flex-col gap-2">
+                  <h3 className="text-[18px] font-semibold tracking-[-0.015em] text-[var(--color-ink)] group-hover:text-[var(--color-ember)] transition-colors">
                     {guide.title}
                   </h3>
-                  <p className="text-[length:var(--step-small)] text-[var(--ink)] leading-relaxed">
+                  <p className="text-[14px] text-[var(--color-graphite)] leading-[1.5]">
                     {guide.summary}
                   </p>
                 </div>
-                <span className="text-[length:var(--step-small)] font-medium text-[var(--accent-brand)] underline underline-offset-4">
-                  Compare side by side
+                <span className="inline-flex items-center gap-1 text-[13.5px] font-semibold text-[var(--color-ember)]">
+                  <span>Compare side by side</span>
+                  <ArrowUpRight className="size-4" />
                 </span>
               </Link>
             ))}

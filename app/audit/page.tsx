@@ -33,9 +33,15 @@ const AUDIT_DELIVERABLES = [
   },
 ];
 
-export default function AuditPage() {
+export default async function AuditPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ domain?: string }>;
+}) {
+  const { domain } = await searchParams;
+
   return (
-    <div className="pt-28 md:pt-36">
+    <div className="bg-[var(--color-paper)]">
       <JsonLd
         data={buildBreadcrumbSchema([
           { name: "Home", path: "/" },
@@ -43,32 +49,46 @@ export default function AuditPage() {
         ])}
       />
 
-      <section className="page-frame pb-12 flex flex-col gap-5">
-        <span className="text-[14px] font-medium text-[var(--accent-brand)]">
+      <section className="page-frame pt-12 pb-10 md:pt-16 md:pb-12 flex flex-col gap-4">
+        <span className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.04em] text-[var(--color-pewter)]">
+          <span className="size-1.5 rounded-full bg-[var(--color-ember)]" />
           Interactive Diagnostic · Fixed-Scope Audit ($3,500 · 3 Weeks)
         </span>
-        <h1 className="font-display font-extrabold leading-[0.94] tracking-[-0.035em] text-[clamp(2.4rem,5.6vw,5rem)] text-[var(--ink)] max-w-[18ch]">
-          Measure where models cite you and where they skip you
+        <h1 className="font-flecha-display text-[clamp(2.4rem,4.6vw,4rem)] leading-[1.06] tracking-[-0.03em] text-[var(--color-ink)] max-w-[18ch]">
+          Measure where models cite you and where they skip you.
         </h1>
-        <p className="text-[18px] md:text-[20px] leading-[1.55] text-[var(--muted-ink)] max-w-[58ch]">
-          Use the live estimator below to diagnose your site’s technical and editorial GEO readiness instantly, or submit your domain for our three-week 250-prompt manual audit.
+        <p className="text-[18px] leading-[1.5] text-[var(--color-graphite)] max-w-[60ch]">
+          Use the live workbench below to model your site’s technical and editorial GEO readiness instantly, or submit your domain for our three-week 250-prompt manual audit.
         </p>
       </section>
 
-      <GeoReadinessCalculator />
+      <GeoReadinessCalculator initialDomain={domain} />
 
-      <section className="py-20 md:py-28 bg-[var(--bg)]">
-        <div className="page-frame flex flex-col gap-10">
-          <h2 className="font-display text-[clamp(1.75rem,3vw,2.6rem)] font-bold text-[var(--ink)]">
-            What the 3-week manual audit delivers
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <section className="py-16 md:py-20 bg-[var(--color-paper)]">
+        <div className="page-frame flex flex-col gap-8">
+          <div className="flex flex-col gap-2">
+            <span className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.04em] text-[var(--color-pewter)]">
+              <span className="size-1.5 rounded-full bg-[var(--color-ember)]" />
+              Audit Deliverables
+            </span>
+            <h2 className="type-heading-lg text-[var(--color-ink)]">
+              What the 3-week manual audit delivers
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {AUDIT_DELIVERABLES.map((item, idx) => (
-              <div key={item.title} className="bg-[var(--surface)] p-7 md:p-8 flex flex-col gap-2">
-                <h3 className="font-display text-[21px] font-bold text-[var(--ink)]">
-                  {idx + 1}. {item.title}
+              <div
+                key={item.title}
+                className="rounded-[12px] border border-[var(--color-mist)] bg-[var(--color-fog)] p-6 md:p-7 flex flex-col gap-2.5"
+              >
+                <span className="w-fit rounded-[6px] bg-[var(--color-paper)] border border-[var(--color-mist)] px-2.5 py-0.5 text-[12px] font-semibold tabular-nums text-[var(--color-ink)]">
+                  Deliverable 0{idx + 1}
+                </span>
+                <h3 className="text-[19px] font-semibold tracking-[-0.015em] text-[var(--color-ink)]">
+                  {item.title}
                 </h3>
-                <p className="text-[16px] leading-relaxed text-[var(--muted-ink)]">
+                <p className="text-[15px] leading-[1.55] text-[var(--color-graphite)]">
                   {item.detail}
                 </p>
               </div>

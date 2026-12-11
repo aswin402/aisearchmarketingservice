@@ -13,8 +13,10 @@
   },
   "packages": {
     "added_by_agent": [
+      "@gsap/react",
       "framer-motion",
       "gray-matter",
+      "gsap",
       "lenis",
       "marked",
       "sonner"

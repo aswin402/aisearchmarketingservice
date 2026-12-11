@@ -3,124 +3,102 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { homepageData } from "@/data/homepage";
-import { ChoreographedReveal } from "@/components/motion/ScrollPrimitives";
+import { GsapRevealGroup } from "@/components/motion/GsapScrollEffects";
 import { cn } from "@/lib/utils";
 
-const BASE_GROW = [5, 2.2, 3, 2.2];
-
 export function UnequalShowcaseBand() {
-  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [selectedIdx, setSelectedIdx] = useState<number>(0);
 
   return (
     <section
       aria-labelledby="showcase-heading"
-      className="py-20 md:py-28 bg-[var(--bg)]"
+      className="py-16 md:py-20 bg-[var(--color-paper)]"
     >
-      <div className="page-frame mb-10 md:mb-14 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-        <ChoreographedReveal>
-          <h2
-            id="showcase-heading"
-            className="font-display text-[length:var(--step-head)] font-bold leading-[1.0] tracking-[-0.03em] text-[var(--ink)]"
-          >
-            {homepageData.showcase.heading}
-          </h2>
-        </ChoreographedReveal>
-        <p className="text-[length:var(--step-small)] text-[var(--muted-ink)] max-w-[44ch]">
-          {homepageData.showcase.caption}
-        </p>
-      </div>
-
-      {/* Desktop lg+: Edge-to-edge 4-panel interactive AI hardware flex band */}
-      <div className="hidden lg:flex w-full h-[64svh] min-h-[460px] max-h-[680px] gap-0 overflow-hidden bg-[var(--surface)]">
-        {homepageData.showcase.panels.map((panel, index) => {
-          const isHovered = hoveredIdx === index;
-          const growValue =
-            hoveredIdx === null ? BASE_GROW[index] : isHovered ? 6 : 1.8;
-
-          return (
-            <Link
-              key={panel.title}
-              href={panel.href}
-              onMouseEnter={() => setHoveredIdx(index)}
-              onMouseLeave={() => setHoveredIdx(null)}
-              onFocus={() => setHoveredIdx(index)}
-              onBlur={() => setHoveredIdx(null)}
-              style={{
-                flexGrow: growValue,
-                flexBasis: 0,
-                transition: "flex-grow 520ms cubic-bezier(0.22, 1, 0.36, 1)",
-              }}
-              className="group relative h-full overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--accent-brand)]"
+      <div className="page-frame flex flex-col gap-10">
+        {/* Header */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
+          <div className="lg:col-span-7 flex flex-col gap-2">
+            <span className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.04em] text-[var(--color-pewter)]">
+              <span className="size-1.5 rounded-full bg-[var(--color-ember)]" />
+              Core Disciplines
+            </span>
+            <h2
+              id="showcase-heading"
+              className="type-heading-lg text-[var(--color-ink)]"
             >
-              <Image
-                src={panel.image}
-                alt={panel.imageAlt}
-                fill
-                sizes="(max-width: 1200px) 40vw, 35vw"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-[#161c1a]/42 transition-opacity duration-300 group-hover:bg-[#161c1a]/25"
-              />
-              <div className="absolute top-6 left-6 right-6 flex flex-col gap-2">
-                <span className="font-display text-[length:var(--step-lead)] font-bold leading-[1.1] tracking-[-0.02em] text-[var(--ink)]">
-                  {panel.title}
-                </span>
-                <span
-                  className={cn(
-                    "text-[length:var(--step-small)] leading-snug text-[var(--ink)] max-w-[28ch] transition-opacity duration-300",
-                    index === 0 || isHovered ? "opacity-100" : "opacity-0"
-                  )}
-                >
-                  {panel.subtitle}
-                </span>
-              </div>
-              <div className="absolute bottom-6 left-6">
-                <span className="inline-block bg-[var(--bg)]/90 text-[var(--ink)] px-4 py-2 text-[14px] font-medium group-hover:bg-[var(--accent-brand)] group-hover:text-[var(--accent-ink)] transition-colors">
-                  Explore capability
-                </span>
-              </div>
-            </Link>
-          );
-        })}
-      </div>
+              {homepageData.showcase.heading}
+            </h2>
+          </div>
+          <p className="lg:col-span-5 text-[15px] leading-[1.5] text-[var(--color-graphite)] max-w-[46ch] lg:justify-self-end">
+            {homepageData.showcase.caption}
+          </p>
+        </div>
 
-      {/* Tablet & Mobile (< lg): Balanced equal-height 2x2 grid with crisp AI imagery */}
-      <div className="grid lg:hidden grid-cols-1 sm:grid-cols-2 gap-3 page-frame">
-        {homepageData.showcase.panels.map((panel) => (
-          <Link
-            key={panel.title}
-            href={panel.href}
-            className="group relative aspect-[4/3] w-full overflow-hidden bg-[var(--surface)]"
-          >
-            <Image
-              src={panel.image}
-              alt={panel.imageAlt}
-              fill
-              sizes="(max-width: 640px) 100vw, 50vw"
-              className="object-cover"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-[#161c1a]/50"
-            />
-            <div className="absolute inset-0 p-6 flex flex-col justify-between">
-              <div className="flex flex-col gap-1.5">
-                <span className="font-display text-[length:var(--step-lead)] font-bold leading-tight text-[var(--ink)]">
-                  {panel.title}
-                </span>
-                <span className="text-[length:var(--step-small)] text-[var(--ink)]/90 max-w-[30ch]">
-                  {panel.subtitle}
-                </span>
-              </div>
-              <span className="w-fit bg-[var(--bg)]/90 text-[var(--ink)] px-3.5 py-1.5 text-[14px] font-medium">
-                Explore capability
-              </span>
-            </div>
-          </Link>
-        ))}
+        {/* Brex Feature Category Cards: Equal-height 4-column grid, 12px radius, product visual anchored cleanly at bottom */}
+        <GsapRevealGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+          {homepageData.showcase.panels.map((panel, index) => {
+            const isSelected = selectedIdx === index;
+            return (
+              <Link
+                key={panel.title}
+                href={panel.href}
+                data-gsap-item
+                onMouseEnter={() => setSelectedIdx(index)}
+                onFocus={() => setSelectedIdx(index)}
+                className={cn(
+                  "group h-full rounded-[12px] border bg-[var(--color-fog)] p-6 flex flex-col justify-between gap-6 transition-colors duration-200",
+                  isSelected
+                    ? "border-[var(--color-ink)] bg-[var(--color-paper)]"
+                    : "border-[var(--color-mist)] hover:border-[var(--color-ink)] hover:bg-[var(--color-paper)]"
+                )}
+              >
+                <div className="flex flex-col gap-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[12px] font-semibold tabular-nums text-[var(--color-pewter)]">
+                      0{index + 1}
+                    </span>
+                    <ArrowUpRight
+                      className={cn(
+                        "size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5",
+                        isSelected
+                          ? "text-[var(--color-ember)]"
+                          : "text-[var(--color-steel)] group-hover:text-[var(--color-ember)]"
+                      )}
+                    />
+                  </div>
+
+                  <h3
+                    className={cn(
+                      "text-[20px] font-semibold leading-[1.25] tracking-[-0.015em] transition-colors",
+                      isSelected
+                        ? "text-[var(--color-ember)]"
+                        : "text-[var(--color-ink)] group-hover:text-[var(--color-ember)]"
+                    )}
+                  >
+                    {panel.title}
+                  </h3>
+
+                  <p className="text-[14px] leading-[1.48] text-[var(--color-graphite)]">
+                    {panel.subtitle}
+                  </p>
+                </div>
+
+                {/* High-key product image anchored flush at bottom within 12px card geometry */}
+                <div className="relative aspect-[3/2] w-full overflow-hidden rounded-[8px] border border-[var(--color-mist)]/60 bg-[var(--color-paper)]">
+                  <Image
+                    src={panel.image}
+                    alt={panel.imageAlt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  />
+                </div>
+              </Link>
+            );
+          })}
+        </GsapRevealGroup>
       </div>
     </section>
   );

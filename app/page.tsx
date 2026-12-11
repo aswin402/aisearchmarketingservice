@@ -42,33 +42,55 @@ export default function HomePage() {
     <>
       <JsonLd data={buildFaqSchema(homepageData.faq.items)} />
 
+      {/* Paper Hero + Fog 5-Engine Coverage Band */}
       <HeroMonument />
+
+      {/* Paper: 4 Equal-Height Brex Feature Category Cards */}
+      <UnequalShowcaseBand />
+
+      {/* Fog: Overhauled Animated AI Citation Readiness Diagnostic Workbench */}
+      <GeoReadinessCalculator compact />
+
+      {/* Paper: Sticky Thesis + 5-Engine Architecture Stack */}
       <IntroThesis />
+
+      {/* Fog: GSAP-Scrubbed Opening Window Architectural Visual */}
       <OpeningWindowParallax
         src={homepageData.parallaxWindow.image}
         alt={homepageData.parallaxWindow.imageAlt}
         heading={homepageData.parallaxWindow.heading}
         caption={homepageData.parallaxWindow.caption}
       />
-      <UnequalShowcaseBand />
-      <GeoReadinessCalculator compact />
+
+      {/* Paper: GSAP-Scrubbed 4-Stage Operating Sequence */}
       <MethodologyStaircase />
-      <CapabilitiesIndex />
+
+      {/* Fog: Sticky Parallax Selected Architecture Blueprints */}
       <StickyParallaxStory
         heading={homepageData.workSection.heading}
         intro={homepageData.workSection.remark}
         headerLinkLabel="Inspect all architecture blueprints"
         headerLinkHref="/case-studies"
         items={workStoryItems}
-        surface="bg"
+        surface="surface"
         mediaSide="left"
       />
+
+      {/* Paper: Brex Article & Research Horizontal Carousel */}
       <EditorialFeedTable studies={researchStudies} posts={blogPosts} />
-      <MonumentPricingBand />
+
+      {/* Fog: Interactive 3-Column Practice Capabilities Matrix */}
+      <CapabilitiesIndex />
+
+      {/* Paper: Editorial FAQ Accordion */}
       <EditorialFaq
         heading={homepageData.faq.heading}
         items={homepageData.faq.items}
+        surface="bg"
       />
+
+      {/* Fog: Transparent Entry Scope & Final CTA */}
+      <MonumentPricingBand />
       <OneWordCtaBand />
     </>
   );
